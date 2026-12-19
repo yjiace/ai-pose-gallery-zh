@@ -1,6 +1,5 @@
 import type { ApiConfig, ImageProviderId } from '@/types/gallery'
-import { PROVIDER_META, DEFAULT_COMFY_PRESET, COMFYUI_WORKFLOW_TEMPLATES } from '@/services/aiGenerator'
-import { DEFAULT_PIXAI_PARAMS, PIXAI_MODEL, PIXAI_MODELS } from '@/services/pixai'
+import { PROVIDER_META, DEFAULT_COMFY_PRESET, COMFYUI_WORKFLOW_TEMPLATES, DEFAULT_PIXAI_PARAMS, PIXAI_MODEL, PIXAI_MODELS } from '@/services/aiShared'
 
 const COMFY_CONFIG_VERSION = 3
 
@@ -49,7 +48,7 @@ export const DEFAULT_API_CONFIG: ApiConfig = {
   pixaiParams: { ...DEFAULT_PIXAI_PARAMS },
   gptParams: {
     endpointMode: 'images_edits_json',
-    size: '1024x1536',
+    size: '768x1024',
     quality: 'high',
     inputFidelity: 'high',
     background: 'auto',

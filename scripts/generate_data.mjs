@@ -6,6 +6,7 @@
  * - data/portrait-zh.json / data/portrait-meta-zh.json
  * - data/costume-anime-zh.json
  * - data/costume-gia-anime-zh.json
+ * - data/character-zh.json（由上游生成，此处统一脱敏并纳入清单）
  * - data/manifest.json
  * - data/translations.csv
  * - skills/costume-reference-anime/references/catalog.csv
@@ -479,6 +480,7 @@ const FILE_SORT_ORDER = [
   'costume-anime-zh.json',
   'costume-gia-anime-zh.json',
   'pose-zh.json',
+  'character-zh.json',
 ]
 
 const allZhFiles = fs
@@ -498,6 +500,7 @@ const libGroups = {
   face: { label: '脸', filters: ['发长', '发型'], files: [] },
   costume: { label: '服装', filters: ['大类', '分类'], files: [] },
   pose: { label: '姿势', filters: ['体系', '动作分类'], files: [] },
+  character: { label: '角色卡', filters: ['画风', '分类', '性别'], files: [] },
 }
 
 for (const fileName of allZhFiles) {
@@ -515,6 +518,7 @@ for (const fileName of allZhFiles) {
   if (fileName.startsWith('portrait')) targetLib = 'face'
   else if (fileName.startsWith('costume')) targetLib = 'costume'
   else if (fileName.startsWith('pose')) targetLib = 'pose'
+  else if (fileName.startsWith('character')) targetLib = 'character'
   if (!targetLib) continue
 
   const entry = {
@@ -545,12 +549,13 @@ for (const lib of Object.values(libGroups)) {
 
 const manifest = {
   schemaVersion: 1,
-  nsfwPattern: '魅力写真|双人互动|贴身穿搭|魅力穿搭|睡衣|泳装',
+  nsfwPattern: '魅力写真|双人互动|贴身穿搭|魅力穿搭|睡衣|泳装|纯欲辣妹',
   sourceLabels,
   libraries: libGroups,
-  mapping: { pose: {}, costume: {}, face: {} },
+  mapping: { pose: {}, costume: {}, face: {}, character: {} },
 }
 
 fs.writeFileSync(path.join(DATA, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8')
 
-console.log(`OK 姿势记录数: ${poseOut.length}, 服装记录数: ${costumeOut.length}, 二次元服装(CharaDB): ${charaOut.length}, 二次元服装(ギア): ${giaAnimeOut.length}, 人像记录数: ${portraitOut.length}, 清单分库: ${Object.keys(libGroups).length}`)
+const characterCount = libGroups.character.files.reduce((sum, f) => sum + (f.count || 0), 0)
+console.log(`OK 姿势记录数: ${poseOut.length}, 服装记录数: ${costumeOut.length}, 二次元服装(CharaDB): ${charaOut.length}, 二次元服装(ギア): ${giaAnimeOut.length}, 人像记录数: ${portraitOut.length}, 角色卡记录数: ${characterCount}, 清单分库: ${Object.keys(libGroups).length}`)

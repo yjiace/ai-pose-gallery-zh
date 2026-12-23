@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "nsfwPattern": "魅力写真|双人互动|贴身穿搭|魅力穿搭|睡衣|泳装",
+  "nsfwPattern": "魅力写真|双人互动|贴身穿搭|魅力穿搭|睡衣|泳装|纯欲辣妹",
   "sourceLabels": {
     "gia": "现实穿搭",
     "shisei": "中国历代",
@@ -75,11 +75,28 @@
         }
       ],
       "hash": "31d84b6299d5"
+    },
+    "character": {
+      "label": "角色卡",
+      "filters": [
+        "画风",
+        "分类",
+        "性别"
+      ],
+      "files": [
+        {
+          "path": "data/character-zh.json",
+          "hash": "12670d2f7363",
+          "count": 1000
+        }
+      ],
+      "hash": "08314b6ad764"
     }
   },
   "mapping": {
     "pose": {},
     "costume": {},
-    "face": {}
+    "face": {},
+    "character": {}
   }
 }

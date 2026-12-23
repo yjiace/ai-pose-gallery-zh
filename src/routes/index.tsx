@@ -6,6 +6,7 @@ import {
   FlameIcon,
   LayersIcon,
   PersonStandingIcon,
+  PlugIcon,
   PlusIcon,
   ShirtIcon,
   SparklesIcon,
@@ -51,7 +52,20 @@ function DashboardPage() {
 
   return (
     <>
-      <PageHeader title={t('AI 角色参考库')} />
+      <PageHeader
+        title={t('AI 角色参考库')}
+        actions={
+          <Button variant="outline" size="sm" asChild>
+            <Link to="/mcp-guide">
+              <PlugIcon className="size-3.5" />
+              {t('MCP 接入')}
+              <span className="rounded-full bg-rose-500 px-1.5 py-0.5 text-[9px] leading-none font-bold tracking-wide text-white uppercase">
+                NEW
+              </span>
+            </Link>
+          </Button>
+        }
+      />
 
       {/* 核心数据指标卡片 */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -59,13 +73,13 @@ function DashboardPage() {
           title={t('总参考图')}
           value={formatNumber(totalImages)}
           icon={<LayersIcon />}
-          desc={t('{n} 本地高清图', { n: formatNumber(12022 + characters.length * 2) })}
+          desc={t('{n} 本地高清图', { n: formatNumber(posesData.items.length * 4 + 2814 + 454 + portraits.length * 2 + characters.length * 2) })}
         />
         <StatCard
           title={t('动作姿势 (Pose)')}
           value={t('{n} 组', { n: posesData.groups.length })}
           icon={<PersonStandingIcon />}
-          desc={t('{n} 张 · 白模/深度', { n: posesData.items.length })}
+          desc={t('{n} 视角 · 3D/线稿/深度', { n: formatNumber(posesData.items.length) })}
         />
         <StatCard
           title={t('服装穿搭 (Costume)')}
@@ -115,7 +129,7 @@ function DashboardPage() {
         >
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold">{t('🕺 动作姿势库')}</h2>
-            <Badge variant="secondary">1,439</Badge>
+            <Badge variant="secondary">{formatNumber(posesData.items.length)}</Badge>
           </div>
           <div className="mt-3 grid grid-cols-4 gap-1.5">
             {posesData.groups.slice(0, 4).map((g) => (
@@ -124,7 +138,7 @@ function DashboardPage() {
                 src={`/${g.order[0].缩略图}`}
                 alt={g.name}
                 loading="lazy"
-                className="aspect-3/4 w-full rounded-lg bg-background object-cover"
+                className="aspect-2/3 w-full rounded-lg bg-background object-contain"
               />
             ))}
           </div>

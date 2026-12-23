@@ -1,6 +1,6 @@
 # AI 角色参考与合成工作台 · 中文版（4合1）
 
-> **原创角色卡（1,000 张：13 大分类，正/侧/背三视图 + 隐形人台服装拆解） + 姿势库（1,439 张素体白模 + 1,439 张深度图 Depth） + 服装库（3,224 套：ギア写实 1,407 + Shisei 中国历代 57 套/227 视角 + ギア动漫 1,320 + CharaDB 二次元 440） + 人像库（1,499 位） = 7,162 条参考数据 / 14,022 张本地高清图，另有 1,760 张来源站点参考图**，支持 **中文 / English / ไทย** 三语界面，集成 **双模式 AI 角色合成工作台** 与 **原生 ComfyUI 自定义节点插件（`custom_nodes`）**。
+> **原创角色卡（1,000 张：13 大分类，正/侧/背三视图 + 隐形人台服装拆解） + 自研原创姿势库（420 组 / 2,100 视角 × 3D人偶 / 1:1 漫画线稿 / Depth Anything V2 深度图 = 6,300 张） + 服装库（3,224 套：ギア写实 1,407 + Shisei 中国历代 57 套/227 视角 + ギア动漫 1,320 + CharaDB 二次元 440） + 人像库（1,499 位） = 7,823 条参考数据 / 16,666 张本地高清图，另有 1,760 张来源站点参考图**，支持 **中文 / English / ไทย** 三语界面，内置 **零安装 Remote MCP 服务（`/mcp`）**、**角色卡创作台（`/character-studio`）**、**双模式 AI 角色合成工作台** 与 **原生 ComfyUI 自定义节点插件（`custom_nodes`）**。
 
 ![画廊总览预览](docs/preview.jpg)
 
@@ -15,20 +15,20 @@
 </details>
 
 **在线演示：** <https://ai-pose-gallery.anhao.app/>
-**原始站点：**
-- 姿势库（白模）：<https://ai-pose-gallery.pages.dev/>
-- 姿势深度图库（Depth）：<https://ai-pose-depth-gallery.pages.dev/>
+**Remote MCP 端点（零安装直连）：** `https://ai-pose-gallery.anhao.app/mcp`（详见下方 [Remote MCP 接入指南](#remote-mcp-接入零安装连接图库数据) 或网页端 `/mcp-guide`）
+**外部参考数据原始站点：**
 - 服装库：<https://ai-costume-gallery.pages.dev/>
 - 人像库：<https://ai-portrait-gallery.pages.dev/>
 
-**原有图库作者：** ギア（@giaaibusi）；二次元服装作者：たき AI（[@taki_auto](https://x.com/taki_auto) · [CharaDB](https://charadb-2fi.pages.dev/)）。
+**自研原创资产：** 原创角色卡库（1,000 张）与动作姿势三视图库（420 组 / 2,100 视角 / 6,300 张 3D人偶 + 1:1线稿 + Depth 深度图）均由本项目独立原创生成，拥有完整自有版权。
+**外部图库作者：** 服装与人像库原作者 ギア（@giaaibusi）；中国历代服装 [Shisei](https://github.com/wquguru/shisei)（CC0 1.0）；二次元服装作者 たき AI（[@taki_auto](https://x.com/taki_auto) · [CharaDB](https://charadb-2fi.pages.dev/)）。
 **中文版维护：** Anhao · [X @anhao_ai](https://x.com/anhao_ai)
 **GitHub：** <https://github.com/anhao/ai-pose-gallery-zh>
 
 > ⚠️ **免责声明（必读）**：
 > 1. **学习与创作限定**：本项目及配套插件/工作流**仅供个人学习、人体动态研究、合法艺术创作与技术交流使用**，严禁用于任何违反法律法规、生成违法违规/淫秽色情内容或侵害他人合法权益（如未经授权的真人肖像换脸）的用途。
-> 2. **NSFW 敏感内容提示**：图库包含部分 18+ 成人向人体素体姿势与内衣/性感穿搭参考，系统默认开启「安全模式 (SFW)」隐藏，**未成年人严禁解锁或访问**。
-> 3. **来源与版权声明**：原有姿势、现实服装、人像参考图源自原作者 **ギア（@giaaibusi）** 公开站点；440 套二次元服装源自 **たき AI（@taki_auto）** 的 [CharaDB](https://charadb-2fi.pages.dev/)（详见其 [LICENSE](https://github.com/taki-ttt/charadb/blob/main/LICENSE)），版权归各自原作者所有；本仓库仅为中文翻译整理与工程学习存档，禁止将图库图片打包倒卖。使用者因违规使用产生的一切法律责任由使用者本人独立承担。
+> 2. **NSFW 敏感内容提示**：动作姿势库已全面升级为 100% 自研无敏感球关节人偶；服装图库中仍包含部分 18+ 内衣/性感穿搭参考，系统默认开启「安全模式 (SFW)」隐藏，**未成年人严禁解锁或访问**。
+> 3. **来源与版权声明**：1,000 张原创角色卡与 2,100 视角（6,300 张）动作姿势库为本项目独立原创资产；现实服装、动漫服装、人像参考图源自原作者 **ギア（@giaaibusi）** 公开站点，440 套二次元服装源自 **たき AI（@taki_auto）** 的 [CharaDB](https://charadb-2fi.pages.dev/)（详见其 [LICENSE](https://github.com/taki-ttt/charadb/blob/main/LICENSE)），版权归各自原作者所有，禁止将图库图片打包倒卖。使用者因违规使用产生的一切法律责任由使用者本人独立承担。
 
 ---
 
@@ -36,13 +36,14 @@
 
 原站是ギア（@giaaibusi）发布的三大 AI 绘画参考图库（姿势、服装、人像），元数据全部为日文，且分散在三个独立站点。本仓库（v2.0）完成了**三站合一、全量中文化、AI 角色合成工作台与 ComfyUI 原生插件升级**：
 
-1. **四大参考图库全量本地高清图（14,022 张）** —— 除完整镜像姿势库（素体白模 2,878 张 + 深度图 Depth 2,878 张）、服装库（写实 2,814 张 + Shisei 历代 454 张）、人像库（2,998 张）外，新增 **1,000 张纯原创角色设定卡**（2,000 张 `1536×1024` 高清原图 + 缩略图 WebP），支持纯离线浏览与静态托管。
+1. **四大参考图库全量本地高清图（16,666 张）** —— 全新推出 **100% 自有版权的 420 组 / 2,100 视角原创姿势三视图库**（每视角 1:1 对齐提供 3D 球关节人偶 + 漫画线稿 + Depth Anything V2 深度图，共 6,300 张高清图 + 2,100 张缩略图）与 **1,000 张纯原创角色设定卡**（2,000 张 `1536×1024` WebP），并整合服装库（写实 2,814 张 + Shisei 历代 454 张）与 CC0 人像库（2,998 张），支持纯离线浏览与静态托管。
 2. **全量中英泰三语元数据** —— 角色卡设定、动作体系、姿势分类、服装款式、穿搭标签、人像分区、发长与 51 种细分发型均提供完整中文与英文/泰文显示层，同时自动组装的生图提示词始终保持纯净中文。
 3. **双模式 AI 角色合成工作台（Web Studio）** —— 基于 **React 19 + Tailwind CSS 4 + TypeScript 7 + shadcn/ui + TanStack Router** 构建的响应式多页面应用（兼容 PC / 平板 / 手机）：
    - 支持 **`自由组合（人像 + 服装 + 姿势）`** 与 **`角色卡模式（角色设定卡 + 姿势，支持可选叠加换装）`** 双模式一键切换，自带角色卡专属一致性提示词；
    - 支持吸底悬浮生成栏、桌面端结果区吸顶跟随，以及拖拽、剪贴板粘贴（`Cmd+V` / `Ctrl+V`）或 URL 添加多张自定义附加参考图；
    - 内置 **5 大 AI 图像协议直连**（Google Gemini、OpenAI GPT Image、阿里云百炼 Qwen、字节火山方舟 Doubao、**本地 ComfyUI**），生成记录通过 **IndexedDB** 本地持久化保存。
 4. **原生 ComfyUI 自定义节点插件（`custom_nodes`）** —— 本仓库同时是一个即插即用的 ComfyUI 插件！直接 `git clone` 到 `ComfyUI/custom_nodes/` 即可在 ComfyUI 画布内使用 **姿势 / 服装 / 人像 / 三合一角色配方** 4 个自定义节点（姿势与配方节点内置 `use_depth` 深度图切换，可直接接入 ControlNet Depth）与内置的 **6,162 条中文可视化弹窗选图器**。
+5. **零安装 Remote MCP 服务（`/mcp`）** —— 基于 Cloudflare Workers 暴露标准 **Streamable HTTP MCP** 接口，外部 AI Agent（Codex / Claude Code / Antigravity / WorkBuddy / Cursor 等）无需克隆 6.8 GB 图库、无需 API Key，填一行 URL 即可双语检索全站 7,162+ 参考资产、查看 WebP 缩略图并一键组装生图 Prompt。
 
 ---
 
@@ -50,13 +51,13 @@
 
 ### 1. 四大参考图库（角色卡 / 姿势 / 服装 / 人像）
 - **原创角色卡库（`/characters`）** `NEW`：**1,000 张** `3:2` 高清原创角色设定卡（`1536×1024` WebP，写实摄影 919 张 / 二次元 2.5D 立绘 81 张），统一采用「左侧正/侧/背完整三视图 + 右侧纯隐形人台服装拆解、材质特写与 5 色色卡」版式；覆盖 **13 个 4 字分类**（纯欲辣妹 / 泳装度假 / 甜美少女 / 礼服派对 / 国风雅韵 / 都市职场 / 街头潮酷 / 甜美哥特 / 幻想立绘 / 法式复古 / 日韩日常 / 学院制服 / 运动休闲），支持**画风/性别筛选、随机乱序、手气不错、中英泰三语检索**与一键加入角色配方。
-- **姿势参考库（`/poses`）**：4 大体系（全身单人・标准系 / 全身单人・性感系 / 上半身单人 / 双人缠绵）、26 个动作分类、288 组姿势、5 种视角（正面 / 斜前 / 侧面 / 背面 / 俯视），支持**按姿势分组 / 逐张浏览**双模式、卡片内多角度切换，以及 **`[ 素体白模 | 深度图 (Depth) ]` 一键切换预览与下载**。
+- **自研原创姿势参考库（`/poses`）** `NEW`：5 大体系（全身单人・日常时尚 600 / 全身单人・曲线魅力 400 / 上半身单人 450 / 全身单人・男模专属 300 / 双人互动 350）、29 个动作分类、**420 组 / 2,100 视角**（正面 / 斜侧 / 侧面 / 俯视 / 仰视），每视角均 1:1 像素对齐提供 **3D 球关节人偶 + 漫画线稿 + Depth Anything V2 深度图（共 6,300 张图）**，支持**按姿势分组 / 逐张浏览**双模式、卡片内 5 机位切换，以及 **`[ 3D人偶 | 线稿 | 深度图 ]` 一键切换预览与下载**。
 - **服装参考库（`/costumes`）**：8 大穿搭分类（春季 / 夏季 / 秋季 / 冬季 / 内衣・睡衣 / 性感穿搭 / 泳装・度假 / 派对・礼服）、86 个中文细节标签与英文 Prompt 关键词。
 - **人像参考库（`/portraits`）**：2 大分区（正脸参考 893 / 造型氛围 606）、4 种发长（短发 / 中发 / 中长发 / 长发）、51 种细分发型，支持**精选题集**与**热门榜单**一键筛选。
 - **统一交互体验**：中英泰三语关键词实时检索、灯箱高清原图缩放预览与下载、一键「加入角色配方」。
 
 ### 2. AI 角色合成台（`/studio`）
-- **双模式参考图组合**：支持 **`自由组合（人像 + 服装 + 姿势）`** 与 **`角色卡模式（角色卡 + 姿势）`** 无缝切换（两种模式所选素材独立保留），角色卡模式下支持 3:2 宽幅主槽展示、随机换卡、上传自定义角色卡与可选叠加换装，并自动生成角色卡专属防网格/防拆解提示词；姿势槽位内置 `[ 白模 | 深度 ]` 实时切换；同时支持任意张自定义附加参考图（点击上传、拖拽文件、剪贴板粘贴、填写图片 URL）。
+- **双模式参考图组合**：支持 **`自由组合（人像 + 服装 + 姿势）`** 与 **`角色卡模式（角色卡 + 姿势）`** 无缝切换（两种模式所选素材独立保留），角色卡模式下支持 3:2 宽幅主槽展示、随机换卡、上传自定义角色卡与可选叠加换装，并自动生成角色卡专属防网格/防拆解提示词；姿势槽位内置 `[ 3D | 线稿 | 深度 ]` 三模式实时切换；同时支持任意张自定义附加参考图（点击上传、拖拽文件、剪贴板粘贴、填写图片 URL）。
 - **吸底悬浮生成栏 & 吸顶结果预览**：操作栏吸底悬浮，桌面端右侧「生成结果」面板吸顶跟随，调整参数或提示词后可随时一键生成并实时预览。
 - **参考拼图预览与导出**：弹窗查看三合一高清参考拼图（`1800×1200` Canvas 实时合成），支持一键下载拼图 PNG。
 - **12 种画风预设 & 纯中文结构化提示词**：内置「无预设（跟随参考图）」、写实人像写真、日韩杂志画报、复古胶片写真、2.5D 游戏原画立绘、日系二次元插画、新海诚感动画电影、日式黑白漫画网点、3D 次世代角色渲染、3D 潮玩手办质感、赛博朋克霓虹、角色设定集立绘（纯白底）共 12 种画风，根据已选素材自动组装提示词。
@@ -75,9 +76,15 @@
 
 > WebSocket 实时进度、HTTP 保底与刷新恢复见 [ComfyUI 任务连接与恢复](docs/comfyui-task-tracking.md)。
 
+### 2.5 角色卡创作台（`/character-studio`） `NEW`
+- **4 套专业角色设定卡版式**：套装参考卡（`3:2`，左三视图 + 右隐形人台服装拆解与 5 色色卡）、白底六格（`16:9` 零文字）、灰棚四格（`3:2` 零文字）、经典设定表（`4:3` 角色档案栏 + 身高比例三视图 + 细节面板）。
+- **纯文字原创 & 参考图转三视图双模式**：支持 0 张参考图纯文生图原创，也支持上传 / 拖拽 / `Ctrl+V` / 一键带入配方人像与服装（最多 4 张），将人物一键转为三视图设定卡。
+- **8 组风格预设 + 1,000 卡库随机灵感 + 实时中/英 Prompt**：复用 `/settings` 已配置的 GPT Image / Gemini / Qwen / Doubao 接口；不配 Key 也可直接复制结构化提示词使用。
+- **「我的角色卡」本地历史 + 一键送去合成台摆姿势**：生成结果自动存入浏览器 IndexedDB，点击即可载入 `/studio` 角色卡模式继续换姿势出图。
+
 ### 3. ComfyUI 原生自定义节点插件（`comfyui_plugin/`）
 将本仓库克隆到 `ComfyUI/custom_nodes/ai-pose-gallery-zh` 后，ComfyUI 画布右键菜单 **「AI角色三合一参考图集」** 下自动提供 4 个节点：
-- **AI 姿势参考图 (`PoseGalleryNode`)**：输出 `姿势图 (IMAGE)`、`图片ID`、`姿势提示词`（支持 `use_depth` 开关一键切换输出素体白模或深度图）
+- **AI 姿势参考图 (`PoseGalleryNode`)**：输出 `姿势图 (IMAGE)`、`图片ID`、`姿势提示词`（支持 `pose_mode` 在 `3D人偶 / 1:1线稿 / 深度图` 间切换，并兼容 `use_depth` 开关）
 - **AI 服装参考图 (`CostumeGalleryNode`)**：输出 `服装图 (IMAGE)`、`图片ID`、`中文服装描述`、`英文服装Prompt`
 - **AI 人像参考图 (`PortraitGalleryNode`)**：输出 `人像图 (IMAGE)`、`图片ID`、`人像发型描述`
 - **AI 角色三合一合成配方 (`CharacterRecipeNode`)**：单节点同时输出 `人像图`、`服装图`、`姿势图（支持 use_depth 深度图切换）`、`三合一拼图` 以及自动组装的 `中文合成Prompt` 与 `英文合成Prompt`，并内置 **6,162 条中文可视化弹窗选图器（含 🌗 深度图预览开关）**与节点内实时缩略图预览。
@@ -95,14 +102,136 @@
 | 图库 | 分类 / 体系划分 | 记录数 | 本地图片文件数 |
 | --- | --- | ---: | ---: |
 | **原创角色卡（Character）** | 纯欲辣妹 (110) · 泳装度假 (110) · 甜美少女 (110) · 礼服派对 (105) · 国风雅韵 (95) · 都市职场 (70) · 街头潮酷 (70) · 甜美哥特 (65) · 幻想立绘 (65) · 法式复古 (55) · 日韩日常 (50) · 学院制服 (50) · 运动休闲 (45) | 1,000 | 2,000 张（缩略图 `.webp` + `1536×1024` 原图 `.webp`） |
-| **姿势库（Pose 白模）** | 全身标准 (365) · 全身性感 (399) · 上半身 (400) · 双人缠绵 (275) | 1,439 | 2,878 张（缩略图 `.jpg` + 原图 `.png`） |
-| **姿势深度图（Pose Depth）** | 与 1,439 条姿势 ID 一一对应（`POSE-DB-02`） | 1,439（共享索引） | 2,878 张（缩略图 `.webp` + 原图 `.webp`） |
+| **自研姿势库（3D人偶 / 线稿 / 深度图）** | 日常时尚 (600) · 曲线魅力 (400) · 上半身 (450) · 男模专属 (300) · 双人互动 (350)，420 组 × 5 机位 × 3 版本 | 2,100（6,300 视图） | 8,400 张（3D 缩略/原图 + 1:1 线稿 + Depth Anything V2 全量 `.webp`） |
 | **服装库（ギア写实）** | 春季 (215) · 夏季 (254) · 秋季 (244) · 冬季 (253) · 内衣睡衣 (199) · 性感 (140) · 泳装 (54) · 礼服 (48) | 1,407 | 2,814 张（缩略图 `.webp` + 原图 `.webp`） |
 | **中国历代服装（Shisei）** | 商至清代历代服装（正面 / 斜侧 / 侧面 / 背面多视角） | 57（227 视角） | 454 张（缩略图 `.webp` + 原图 `.png`） |
 | **动漫服装（ギア动漫）** | 春季 · 夏季 · 秋季 · 冬季 · 内衣睡衣 · 性感 · 泳装 · 礼服 | 1,320 | 原站热链，仓库与发布包不存图 |
 | **二次元服装（CharaDB）** | 15类，中文名称与原始Danbooru标签 | 440 | 原站热链，仓库与发布包不存图 |
 | **人像库（Portrait）** | 正脸参考 (893) · 造型氛围 (606) / 短发 (727) · 中发 (376) · 中长发 (260) · 长发 (136) | 1,499 | 2,998 张（缩略图 `.webp` + `1600×2000` 原图 `.webp`） |
-| **合计** | **4 大图库全中英泰索引（含角色设定卡 + 白模/深度双视图）** | **7,162** | **14,022 张** |
+| **合计** | **4 大图库全中英泰索引（含自研原创角色卡 + 3D/线稿/深度三视图姿势）** | **7,823** | **16,666 张** |
+
+---
+
+## Remote MCP 接入（零安装连接图库数据）
+
+本站提供公开、只读、免 API Key 的 **Remote MCP（Model Context Protocol · Streamable HTTP）** 服务，让外部 AI 客户端和 Agent 直接检索全站 **7,823+ 条角色卡 / 姿势 / 服装 / 人像** 参考数据与高清图片链接，并自动组装多图生图 Prompt。
+
+- **线上端点**：`https://ai-pose-gallery.anhao.app/mcp`（同时兼容 `/api/mcp`）
+- **本地开发端点**：`http://localhost:5173/mcp`（运行 `pnpm dev` 自动挂载）
+- **传输协议**：无状态 Streamable HTTP（兼容 MCP `2025-11-25` / `2025-06-18` / `2025-03-26` / `2024-11-05`），支持 CORS
+- **默认安全策略**：默认开启 **SFW 安全模式**（隐藏 18+ 姿势与服装），支持中 / 英双语检索，所有工具均为只读（`readOnlyHint: true`）
+
+### 1. 主流 Agent 工具接入配置
+
+#### 1) Codex（OpenAI Codex CLI / App / IDE）
+
+```bash
+codex mcp add ai-pose-gallery --url https://ai-pose-gallery.anhao.app/mcp
+```
+
+或手动写入 `~/.codex/config.toml`：
+
+```toml
+[mcp_servers.ai-pose-gallery]
+url = "https://ai-pose-gallery.anhao.app/mcp"
+```
+
+#### 2) Claude Code
+
+```bash
+claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.app/mcp
+```
+
+#### 3) Antigravity
+
+写入 `~/.gemini/config/mcp_config.json`（或在客户端右上角 **… → MCP Servers** 添加）：
+
+```json
+{
+  "mcpServers": {
+    "ai-pose-gallery": {
+      "url": "https://ai-pose-gallery.anhao.app/mcp"
+    }
+  }
+}
+```
+
+#### 4) WorkBuddy
+
+在侧边栏 **插件 / 连接器 → MCP 服务器 → 配置 MCP** 中添加，或写入 `~/.workbuddy/mcp.json`（项目级为 `.workbuddy/mcp.json`）：
+
+```json
+{
+  "mcpServers": {
+    "ai-pose-gallery": {
+      "type": "streamableHttp",
+      "url": "https://ai-pose-gallery.anhao.app/mcp"
+    }
+  }
+}
+```
+
+#### 5) Cursor / Windsurf / Cherry Studio / Claude Desktop / 通用客户端
+
+在 MCP JSON 配置中加入：
+
+```json
+{
+  "mcpServers": {
+    "ai-pose-gallery": {
+      "url": "https://ai-pose-gallery.anhao.app/mcp"
+    }
+  }
+}
+```
+
+> Claude Desktop 可直接在 **Settings → Connectors → Add custom connector** 粘贴 `https://ai-pose-gallery.anhao.app/mcp`（无需 OAuth 或 API Key）。
+
+#### `curl` 快速自检
+
+```bash
+# 1. 查看服务元信息与工具清单
+curl -s https://ai-pose-gallery.anhao.app/mcp
+
+# 2. 调用工具：检索国风旗袍角色卡
+curl -s -X POST https://ai-pose-gallery.anhao.app/mcp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "search_characters",
+      "arguments": { "query": "旗袍", "limit": 3 }
+    }
+  }'
+```
+
+### 2. 可用工具（8 Tools）
+
+| 工具名 | 功能说明 | 常用参数 |
+| --- | --- | --- |
+| `get_gallery_stats` | 获取四大图库总数、13 个角色卡分类、姿势体系/视角、服装来源与 51 款发型目录 | 无 |
+| `search_characters` | 中/英文检索 1,000 张 3:2 原创角色设定卡，返回原图/缩略图 URL 与穿搭色卡 | `query`, `category`, `style`, `gender`, `random`, `limit`, `include_preview` |
+| `search_poses` | 中/英文检索 2,100 视角（6,300 张）自研姿势图（同时返回 3D人偶、1:1 线稿与 Depth 深度图链接） | `query`, `system`, `category`, `angle`, `mode`, `use_depth`, `include_preview` |
+| `search_costumes` | 检索 3,224 套现实/二次元服装（ギア / Shisei / CharaDB），附英文关键词与来源许可 | `query`, `tier`, `source`, `category`, `include_nsfw`, `include_preview` |
+| `search_portraits` | 检索 1,499 张 CC0 1.0 人像与 51 款发型参考 | `query`, `hairstyle`, `hair_length`, `featured_only`, `popular_only`, `include_preview` |
+| `get_item_detail` | 按 `type` + `id` 获取单条高清详情、同组全视角链接及默认 WebP 视觉预览图 | `type`, `id`, `use_depth`, `include_image` |
+| `compose_character_recipe` | 一键拼齐「角色卡 + 姿势」或「人像 + 服装 + 姿势」有序参考图 URL 与多图生图 Prompt | `character_id`, `portrait_id`, `costume_id`, `pose_id`, `use_depth`, `style_preset`, `lang`, `random` |
+| `build_character_sheet_prompt` | 使用 4 套版式（`outfit` 3:2 / `lineup` 16:9 / `studio` 3:2 / `classic` 4:3）生成 2K 角色卡 Prompt | `template`, `lang`, `style`, `base_character_id`, `appearance`, `outfit`, `reference_count` |
+
+> 💡 **多模态看图**：在 `search_*` 传入 `include_preview: true`（单次最多附带 4 张 WebP 缩略图）或在 `get_item_detail` 保持 `include_image: true`，支持视觉的客户端可直接看到参考图再决定选用哪张。
+
+### 3. Resources 与 Prompts
+
+- **Resources**：`gallery://stats`、`gallery://categories`、`gallery://templates`、以及动态模板 `gallery://item/{type}/{id}`
+- **Prompts**：`compose-character-prompt`（按场景自动挑图并组装生图配方）、`design-character-sheet`（引导创作 2K 三视图角色设定卡提示词）
+
+### 4. 连上后可以直接这样问 AI
+
+- *「帮我从 ai-pose-gallery 找 3 张国风旗袍角色卡（带上预览图），再配一个回眸站姿的 Depth 深度图，输出可直接发给 GPT Image 的中文提示词和参考图链接。」*
+- *「随机抽一套现实穿搭 + 坐姿正面 + CC0 短发人像配方，给我英文生图 Prompt。」*
+- *「参考 `char_001` 的配色，帮我按 `studio` 3:2 灰棚四格版式写一份 2K 角色设定卡英文 Prompt。」*
 
 ---
 
@@ -151,14 +280,17 @@ git clone --depth 1 https://github.com/anhao/ai-pose-gallery-zh.git
 │   └── web/                # ComfyUI 画布节点缩略图预览与 4,785 张可视化弹窗选图器 (extension.js / style.css)
 ├── src/
 │   ├── components/         # 通用组件、AppLayout 响应式导航、GalleryLightbox 灯箱、RecipeDock
-│   ├── routes/             # 页面路由：概览(index)、角色卡(characters)、姿势(poses)、服装(costumes)、人像(portraits)、合成台(studio)、配置(settings)、指南(guide)
+│   ├── routes/             # 页面路由：概览(index)、角色卡(characters)、姿势(poses)、服装(costumes)、人像(portraits)、合成台(studio)、角色卡创作台(character-studio)、MCP接入(mcp-guide)、配置(settings)、指南(guide)
 │   ├── i18n/               # 界面多语言（中文默认，附加 en / th；locales/ 为界面文案）
 │   ├── services/           # 5 大 AI 图像协议客户端 (aiGenerator.ts) 与 Canvas 拼图合成 (canvasComposer.ts)
 │   ├── store/              # 全局配方、生图状态与 IndexedDB 历史管理 (studioStore.tsx)
 │   ├── lib/                # 数据加载器 (dataLoader.ts) 与 IndexedDB 工具 (idbStorage.ts)
 │   └── types/              # 三库数据结构与 5 大 AI 协议类型定义 (gallery.ts)
-├── functions/api/proxy.ts  # Cloudflare Pages Functions / Workers 同源 CORS 代理 (/api/proxy)
-├── worker.ts               # Cloudflare Workers 入口（静态资源 ASSETS + /api/proxy 路由）
+├── functions/
+│   ├── api/proxy.ts        # Cloudflare Pages Functions / Workers 同源 CORS 代理 (/api/proxy)
+│   ├── api/mcp.ts          # Cloudflare Pages Functions / Workers MCP 入口 (/mcp & /api/mcp)
+│   └── mcp/                # Remote MCP 核心检索引擎、提示词引擎与 Streamable HTTP 协议服务
+├── worker.ts               # Cloudflare Workers 入口（静态资源 ASSETS + /mcp + /api/proxy 路由）
 ├── wrangler.jsonc          # Cloudflare Workers 配置文件
 ├── data/
 │   ├── character-roster.json / character-zh.json # 原创角色卡设定表 & 图库索引（1,000 条）

@@ -157,29 +157,10 @@ function translateCostumeKeywords(kw) {
   return [phrases.join('・'), wordTags]
 }
 
-// 1. POSE 翻译
-const poseData = JSON.parse(fs.readFileSync(path.join(DATA, 'pose.json'), 'utf8'))
-const poseMeta = JSON.parse(fs.readFileSync(path.join(DATA, 'meta.json'), 'utf8'))
-
-const poseOut = poseData.map((x) => ({
-  id: x.id,
-  体系: SYSTEM[x['系統']],
-  姿势编号: x['ポーズ番号'],
-  分类: CATEGORY[x['分類']],
-  姿势名称: POSE[x['ポーズ名']],
-  角度: ANGLE[x['アングル']],
-  缩略图: x['サムネ'],
-  原图: x['原寸'],
-  敏感: x['系統'] === '全身1人・セクシー系' || x['系統'] === '2人絡み',
-  检索: `${x.id} ${SYSTEM[x['系統']]}${CATEGORY[x['分類']]}${POSE[x['ポーズ名']]}${ANGLE[x['アングル']]}`,
-}))
-
-fs.writeFileSync(path.join(DATA, 'pose-zh.json'), JSON.stringify(poseOut, null, 1), 'utf8')
-fs.writeFileSync(
-  path.join(DATA, 'meta-zh.json'),
-  JSON.stringify({ 体系分类: poseMeta.lines.map((s) => SYSTEM[s]) }, null, 2),
-  'utf8',
-)
+// 1. POSE：上游已切换为原创 2,100 视图中文姿势库（data/pose-zh.json，含 3D/线稿/深度图）
+// 不再从旧版 data/pose.json 覆盖 data/pose-zh.json，交由步骤 6 统一脱敏并写入 manifest.json
+const poseJsonPath = path.join(DATA, 'pose.json')
+const poseData = fs.existsSync(poseJsonPath) ? JSON.parse(fs.readFileSync(poseJsonPath, 'utf8')) : []
 
 // 2. COSTUME 翻译
 const costumeData = JSON.parse(fs.readFileSync(path.join(DATA, 'costume.json'), 'utf8'))
@@ -557,5 +538,6 @@ const manifest = {
 
 fs.writeFileSync(path.join(DATA, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8')
 
+const poseCount = libGroups.pose.files.reduce((sum, f) => sum + (f.count || 0), 0)
 const characterCount = libGroups.character.files.reduce((sum, f) => sum + (f.count || 0), 0)
-console.log(`OK 姿势记录数: ${poseOut.length}, 服装记录数: ${costumeOut.length}, 二次元服装(CharaDB): ${charaOut.length}, 二次元服装(ギア): ${giaAnimeOut.length}, 人像记录数: ${portraitOut.length}, 角色卡记录数: ${characterCount}, 清单分库: ${Object.keys(libGroups).length}`)
+console.log(`OK 姿势记录数: ${poseCount}, 服装记录数: ${costumeOut.length}, 二次元服装(CharaDB): ${charaOut.length}, 二次元服装(ギア): ${giaAnimeOut.length}, 人像记录数: ${portraitOut.length}, 角色卡记录数: ${characterCount}, 清单分库: ${Object.keys(libGroups).length}`)

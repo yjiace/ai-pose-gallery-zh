@@ -70,11 +70,11 @@
       "files": [
         {
           "path": "data/pose-zh.json",
-          "hash": "9c0619047236",
-          "count": 1439
+          "hash": "b3a57b256ce7",
+          "count": 2100
         }
       ],
-      "hash": "31d84b6299d5"
+      "hash": "35a5d707c66b"
     },
     "character": {
       "label": "角色卡",
